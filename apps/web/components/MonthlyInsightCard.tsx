@@ -6,8 +6,8 @@ import { db } from "@/lib/db";
 
 /**
  * Laporan Bulanan + korelasi lintas-metrik (V3-3). Rata-rata 30 hari + pola antar-metrik
- * (deterministik, POLA bukan sebab-akibat). Sembunyi bila belum ada data. Flag
- * NEXT_PUBLIC_FEATURE_MONTHLY.
+ * (deterministik, POLA bukan sebab-akibat). Belum ada catatan → empty-state memandu, supaya
+ * pintasan di /fitur selalu punya tujuan. Flag NEXT_PUBLIC_FEATURE_MONTHLY.
  */
 
 export function MonthlyInsightCard({ onLog }: { onLog?: () => void } = {}) {
@@ -19,7 +19,25 @@ export function MonthlyInsightCard({ onLog }: { onLog?: () => void } = {}) {
   }, []);
   const insight = useLiveQuery(() => monthlyInsight(), [dep]);
 
-  if (!insight || insight.metrics.length === 0) return null;
+  if (!insight) return null; // memuat
+
+  // Empty-state MEMANDU (KR-2): tak ada catatan dalam rentang (pengguna baru atau lama tak mencatat).
+  if (insight.metrics.length === 0) {
+    return (
+      <div style={card}>
+        <div>
+          <p style={{ fontSize: 13, fontWeight: 700, color: "var(--ah-text-primary)" }}>📅 Laporan Bulanan</p>
+          <p style={{ fontSize: 11, color: "var(--ah-text-tertiary)", marginTop: 2 }}>
+            Rata-rata {insight.rangeDays} hari & pola antar-kebiasaanmu.
+          </p>
+        </div>
+        <p style={{ fontSize: 12, color: "var(--ah-text-secondary)", lineHeight: 1.5 }}>
+          Belum ada catatan dalam {insight.rangeDays} hari terakhir. Catat tidur, minum, aktivitas, atau mood untuk mulai mengisi laporanmu.
+        </p>
+        {onLog && <button onClick={onLog} style={{ ...emptyCta, alignSelf: "flex-start" }}>Catat hari ini</button>}
+      </div>
+    );
+  }
 
   return (
     <div style={card}>
