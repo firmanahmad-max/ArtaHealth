@@ -20,7 +20,7 @@ type Story = StoryObj<typeof BottomNav>;
 
 /** 5 tab; tab aktif diberi dot gradient; tab tengah "Catat" = FAB. */
 export const Interactive: Story = {
-  render: () => {
+  render: function Render() {
     const [active, setActive] = useState("home");
     return (
       <div style={{ position: "relative", height: 160 }}>

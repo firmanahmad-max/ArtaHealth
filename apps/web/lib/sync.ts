@@ -524,12 +524,14 @@ async function pullTable(table: SyncTableName, profileId: string, cursorKey = `p
       return r.client_id as string;
     };
     const localRows = rows.filter((r) => !pendingIds.has(serverKeyOf(r))).map((r) => fromServerRow(table, r));
+    const nextCursor = rows[rows.length - 1]!.updated_at;
     // union EntityTable tidak punya signature bulkPut gabungan → cast struktural
     const target = db[table] as unknown as { bulkPut(items: AnyLocalRow[]): Promise<unknown> };
     await db.transaction("rw", db[table], db.meta, async () => {
       await target.bulkPut(localRows);
-      await db.meta.put({ key: cursorKey, value: rows[rows.length - 1]!.updated_at });
+      await db.meta.put({ key: cursorKey, value: nextCursor });
     });
+    cursor = nextCursor; // tanpa ini halaman yang sama ditarik terus begitu data ≥ PULL_PAGE
     if (rows.length < PULL_PAGE) return;
   }
 }

@@ -148,6 +148,7 @@ export function ConsultationReportCard() {
           {share && (
             <div style={shareBox} className="ah-noprint">
               <p style={{ fontSize: 12, fontWeight: 700, color: "var(--ah-text-primary)" }}>Bagikan ke dokter</p>
+              {/* eslint-disable-next-line @next/next/no-img-element -- QR data URL, tak ada yang bisa dioptimalkan */}
               {qr && <img src={qr} alt="QR laporan" style={{ width: 180, height: 180, alignSelf: "center", background: "#fff", borderRadius: 8, padding: 6 }} />}
               <p style={{ fontSize: 11, color: "var(--ah-text-secondary)", wordBreak: "break-all" }}>{share.url}</p>
               <p style={{ fontSize: 10.5, color: "var(--ah-text-tertiary)" }}>
