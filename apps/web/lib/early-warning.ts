@@ -103,6 +103,7 @@ export interface EWMonitoring {
 export interface EarlyWarningReport {
   warnings: EarlyWarning[];
   monitoring: EWMonitoring[];   // metrik dengan data (>0) tapi belum cukup baseline
+  evaluated: number;            // metrik yang BENAR-BENAR dinilai; 0 = belum boleh bilang "tak ada geseran"
   nowMs: number;
 }
 
@@ -111,10 +112,12 @@ export async function earlyWarningReport(nowMs: number = Date.now(), profileId?:
   const pid = profileId ?? await getActiveProfileId();
   const warnings: EarlyWarning[] = [];
   const monitoring: EWMonitoring[] = [];
+  let evaluated = 0;
 
   for (const metric of EW_METRICS) {
     const points = await metric.series(pid);
     const result = detectEarlyWarning(points, nowMs);
+    if (result.status !== "insufficient") evaluated += 1;
     if (result.status === "anomaly") {
       const relevant = metric.concerning === "both" || metric.concerning === result.direction;
       if (relevant) warnings.push({ metric, result, message: metric.message(result.direction) });
@@ -124,5 +127,5 @@ export async function earlyWarningReport(nowMs: number = Date.now(), profileId?:
   }
 
   warnings.sort((a, b) => SEVERITY_RANK[a.result.severity]! - SEVERITY_RANK[b.result.severity]!);
-  return { warnings, monitoring, nowMs };
+  return { warnings, monitoring, evaluated, nowMs };
 }

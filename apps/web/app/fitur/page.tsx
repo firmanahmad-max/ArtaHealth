@@ -48,7 +48,7 @@ interface Feature {
 
 const KESEHATAN: Feature[] = [
   { key: "risk", icon: "🩺", label: "Panel Risiko", on: featureBiomarker, node: (onLog) => <RiskPanelCard onLog={onLog} /> },
-  { key: "ew", icon: "🔭", label: "Deteksi Dini", on: featureEarlyWarning, node: () => <EarlyWarningCard /> },
+  { key: "ew", icon: "🔭", label: "Deteksi Dini", on: featureEarlyWarning, node: (onLog) => <EarlyWarningCard onLog={onLog} /> },
   { key: "monthly", icon: "📅", label: "Laporan Bulanan", on: featureMonthlyInsight, node: (onLog) => <MonthlyInsightCard onLog={onLog} /> },
   { key: "whatif", icon: "🔮", label: "Bagaimana Jika", on: featureWhatIf, node: (onLog) => <WhatIfCard onLog={onLog} /> },
   { key: "rppg", icon: "❤️", label: "Cek Nadi", on: featureRppg, node: () => <PulseCheckCard /> },
