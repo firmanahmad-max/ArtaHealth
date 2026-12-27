@@ -12,7 +12,7 @@ type Story = StoryObj<typeof SheetModal>;
 
 /** Bottom sheet: drag handle ke atas → 90%, ke bawah → 50% → tutup. Esc/backdrop menutup. */
 export const Interactive: Story = {
-  render: () => {
+  render: function Render() {
     const [open, setOpen] = useState(false);
     return (
       <div style={{ minHeight: 300, padding: 16 }}>

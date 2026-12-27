@@ -6,7 +6,7 @@ import {
   familyMembers, ensureSelf, addMember, removeMember, ageFromDob, RELATION_LABEL, type Relation,
 } from "@/lib/family";
 import { MemberHealthCard } from "./MemberHealthCard";
-import { familyOverview, type MemberHealthStatus } from "@/lib/family-health";
+import { familyOverview } from "@/lib/family-health";
 import type { Zone } from "@arta/core";
 
 const ZONE_COLOR: Record<Zone, string> = {
