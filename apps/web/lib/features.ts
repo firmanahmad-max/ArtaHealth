@@ -163,7 +163,8 @@ export const featureVoice = (): boolean =>
   process.env.NEXT_PUBLIC_FEATURE_VOICE === "1";
 
 /**
- * Validasi minat Paket Ramadan (Fase 9 · RW-4a). Default OFF. Kartu waitlist: pengguna memilih
+ * Validasi minat Paket Ramadan (Fase 9 · RW-4a). SELESAI: 27 Des 2026 diputuskan GRATIS → matikan di
+ * prod. Default OFF. Kartu waitlist: pengguna memilih
  * tingkat paket yang diminati (atau "belum perlu") — TANPA pembayaran — untuk menguji kesediaan
  * membayar sebelum monetisasi (gerbang master-roadmap §5). Butuh migrasi 0028 (paket_interest)
  * di-db-push sebelum nyala. Harga hipotesis di @arta/core PAKET_TIERS.
@@ -221,6 +222,7 @@ export const featureRamadanMenu = (): boolean =>
  * SAKELAR PAYWALL (Fase 9 · RW-4c). Default OFF = semua fitur premium terbuka (perilaku hari ini,
  * tanpa request ke `subscriptions`). ON = fitur premium (wrapped_share, fasting_report,
  * ramadan_menu) hanya untuk tier ramadan/pro di tabel `subscriptions` (@arta/core entitlement).
+ * Paket Ramadan 2027 gratis → tetap OFF musim ini.
  * ⚠️ JANGAN nyalakan sebelum pembayaran tersedia — tanpa cara membeli, fitur terkunci untuk semua.
  * Butuh migration 0029. Kuota chat per tier berlaku di ai-gateway terlepas dari sakelar ini.
  */

@@ -5,7 +5,7 @@ import {
 } from "@arta/core";
 import { db } from "./db";
 import { getActiveProfileId } from "./sync";
-import { getFastingSettings, prayerTimesFor } from "./fasting";
+import { getFastingSettings, ramadanRange, prayerTimesFor } from "./fasting";
 import { ramadanWrappedData } from "./ramadan-wrapped";
 
 /**
@@ -23,18 +23,17 @@ const keyToDate = (k: string): Date => {
 
 /** Laporan bisa dibuat? (rentang Ramadan diatur & sudah dimulai) — untuk menyembunyikan kartu. */
 export async function fastingReportAvailable(now = new Date()): Promise<boolean> {
-  const s = await getFastingSettings();
-  return !!s.ramadanStart && !!s.ramadanEnd && localKey(now) >= s.ramadanStart;
+  const range = ramadanRange(await getFastingSettings());
+  return !!range && localKey(now) >= range.start;
 }
 
 /** null bila rentang Ramadan belum diatur atau belum dimulai. */
 export async function fastingReport(now = new Date()): Promise<FastingReport | null> {
-  const s = await getFastingSettings();
-  if (!s.ramadanStart || !s.ramadanEnd) return null;
+  const range = ramadanRange(await getFastingSettings());
   const today = localKey(now);
-  if (today < s.ramadanStart) return null;
-  const startDate = s.ramadanStart;
-  const endDate = s.ramadanEnd < today ? s.ramadanEnd : today;
+  if (!range || today < range.start) return null;
+  const startDate = range.start;
+  const endDate = range.end < today ? range.end : today;
 
   const wrapped = await ramadanWrappedData(today);
   if (!wrapped) return null;

@@ -1,6 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
-import type { RamadanReadiness } from "@arta/core";
+import { useLiveQuery } from "dexie-react-hooks";
 import { ramadanReadinessData } from "@/lib/ramadan-readiness";
 import { useMounted } from "@/lib/useMounted";
 
@@ -11,14 +10,10 @@ import { useMounted } from "@/lib/useMounted";
  */
 export function RamadanReadinessCard() {
   const mounted = useMounted();
-  const [r, setR] = useState<RamadanReadiness | null>(null);
+  // live: hitung mundur & checklist ikut berubah saat tanggal/lokasi/obat diubah
+  const r = useLiveQuery(() => ramadanReadinessData(), []);
 
-  useEffect(() => {
-    if (!mounted) return;
-    void ramadanReadinessData().then(setR);
-  }, [mounted]);
-
-  if (!r) return null; // di luar jendela pra-musim
+  if (!mounted || !r) return null; // di luar jendela pra-musim
 
   return (
     <div style={card}>

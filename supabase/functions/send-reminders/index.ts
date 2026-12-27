@@ -17,7 +17,10 @@ import { computeHealthScore } from "../../../packages/core/src/scoring/health-sc
 import { buildReminder, type ReminderKind } from "../../../packages/core/src/notifications.ts";
 import { isScheduledOn, isoWeekdayOf } from "../../../packages/core/src/habits.ts";
 import { computePrayerTimes } from "../../../packages/core/src/fasting/prayer-times.ts";
-import { buildSahurReminder, buildIftarReminder } from "../../../packages/core/src/fasting/reminders.ts";
+import {
+  buildSahurReminder, buildIftarReminder, IFTAR_REMINDER_OFFSET_MIN,
+} from "../../../packages/core/src/fasting/reminders.ts";
+import { effectiveFasting } from "../../../packages/core/src/fasting/ramadan-dates.ts";
 import {
   localDateKey, localHour, localMinuteOfDay, tzOffsetMinutes, utcRangeForLocalDate,
 } from "../../../packages/core/src/timezone.ts";
@@ -186,25 +189,37 @@ Deno.serve(async (req) => {
 
       // ── Pengingat sahur (Mode Ramadan) ──────────────────────────────────
       // Terisolasi & defensif: kegagalan/ketiadaan data puasa TIDAK boleh
-      // mengganggu pengingat reguler. Inert bila tak ada baris fasting hari ini
-      // atau koordinat belum di-set (flag Ramadan mati → tak ada data → no-op).
+      // mengganggu pengingat reguler. Status puasa memakai aturan yang SAMA dgn
+      // aplikasi (effectiveFasting): penanda harian menang; tanpa penanda, Mode Ramadan
+      // = puasa. Push sahur/berbuka butuh koordinat (tanpa lokasi waktunya bisa salah).
       // Berjalan SEBELUM buildReminder karena jam pra-fajar biasanya menghasilkan
       // reminder reguler null (jam tenang), tapi sahur justru saat itu.
+      let fastingToday = false;
       try {
         const [fs, fd] = await Promise.all([
           supabase.from("fasting_settings")
-            .select("latitude, longitude, sahur_reminder_min, time_correction")
+            .select("ramadan_enabled, ramadan_start, ramadan_end, latitude, longitude, sahur_reminder_min, time_correction")
             .eq("profile_id", profile.id).maybeSingle(),
           supabase.from("fasting_days").select("status")
             .eq("profile_id", profile.id).eq("date", dateKey).maybeSingle(),
         ]);
+        // Gagal baca → jangan menebak: bisa jadi pengguna menandai tidak puasa hari ini.
+        const fastingErr = fs.error ?? fd.error;
+        if (fastingErr) throw new Error(fastingErr.message);
         const fsettings = fs.data as {
+          ramadan_enabled: boolean; ramadan_start: string | null; ramadan_end: string | null;
           latitude: number | null; longitude: number | null;
           sahur_reminder_min: number | null; time_correction: Record<string, number> | null;
         } | null;
-        const isFasting = (fd.data as { status?: string } | null)?.status === "fasting";
+        fastingToday = effectiveFasting({
+          dateKey,
+          dayStatus: (fd.data as { status?: string } | null)?.status,
+          ramadanEnabled: fsettings?.ramadan_enabled ?? false,
+          ramadanStart: fsettings?.ramadan_start ?? null,
+          ramadanEnd: fsettings?.ramadan_end ?? null,
+        });
 
-        if (isFasting && fsettings && fsettings.latitude != null && fsettings.longitude != null) {
+        if (fastingToday && fsettings && fsettings.latitude != null && fsettings.longitude != null) {
           const [y, mo, d] = dateKey.split("-").map(Number);
           const times = computePrayerTimes({
             year: y, month: mo, day: d,
@@ -252,7 +267,7 @@ Deno.serve(async (req) => {
           const iftar = buildIftarReminder({
             nowMinutes: localMinuteOfDay(now, tz),
             maghribMinutes: times.maghrib,
-            reminderOffsetMin: 30,
+            reminderOffsetMin: IFTAR_REMINDER_OFFSET_MIN,
             hydration: context.hydration
               ? { totalMl: context.hydration.totalMl, targetMl: context.hydration.targetMl }
               : undefined,
@@ -362,7 +377,7 @@ Deno.serve(async (req) => {
       }
 
       const reminder = buildReminder(context, {
-        hour, alreadySentToday: sentKinds, habitStreak, mutedKinds: mutedKinds(muted),
+        hour, alreadySentToday: sentKinds, habitStreak, mutedKinds: mutedKinds(muted), fasting: fastingToday,
       });
       if (!reminder) { skipped++; continue; }
 

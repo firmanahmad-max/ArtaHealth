@@ -1,6 +1,6 @@
 "use client";
 import { ramadanMenuPlan, type RamadanMenuPlan, type MealPlan } from "@arta/core";
-import { getFastingSettings } from "./fasting";
+import { getFastingSettings, ramadanRange } from "./fasting";
 import { nutritionConditions, logFood } from "./nutrition";
 import { todayKey } from "./habits";
 
@@ -18,14 +18,14 @@ export interface RamadanMenuContext { plan: RamadanMenuPlan; dayNumber: number; 
 /** `shift` = geser rotasi ("Ganti ide") tanpa mengubah hari. */
 export async function ramadanMenuToday(shift = 0, today = todayKey()): Promise<RamadanMenuContext | null> {
   const s = await getFastingSettings();
-  if (!s.ramadanEnabled || !s.ramadanStart || !s.ramadanEnd) return null;
-  if (today < s.ramadanStart || today > s.ramadanEnd) return null;
-  const dayIndex = dayDiff(s.ramadanStart, today);
+  const range = ramadanRange(s);
+  if (!s.ramadanEnabled || !range || today < range.start || today > range.end) return null;
+  const dayIndex = dayDiff(range.start, today);
   const conditions = await nutritionConditions();
   return {
     plan: ramadanMenuPlan({ conditions, dayIndex: dayIndex + shift }),
     dayNumber: dayIndex + 1,
-    totalDays: dayDiff(s.ramadanStart, s.ramadanEnd) + 1,
+    totalDays: dayDiff(range.start, range.end) + 1,
   };
 }
 

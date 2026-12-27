@@ -14,10 +14,12 @@ export const HIJRI_MONTHS = [
   "Rajab", "Sya'ban", "Ramadan", "Syawal", "Zulkaidah", "Zulhijah",
 ] as const;
 
+// Math.trunc (BUKAN floor): rumus ini mensyaratkan pembagian bulat yang memotong ke nol; (gm − 14)
+// selalu negatif, jadi floor menggeser tanggal di Januari & Maret–Desember beberapa hari.
 const g2jd = (gy: number, gm: number, gd: number): number =>
-  Math.floor((1461 * (gy + 4800 + Math.floor((gm - 14) / 12))) / 4) +
-  Math.floor((367 * (gm - 2 - 12 * Math.floor((gm - 14) / 12))) / 12) -
-  Math.floor((3 * Math.floor((gy + 4900 + Math.floor((gm - 14) / 12)) / 100)) / 4) +
+  Math.floor((1461 * (gy + 4800 + Math.trunc((gm - 14) / 12))) / 4) +
+  Math.floor((367 * (gm - 2 - 12 * Math.trunc((gm - 14) / 12))) / 12) -
+  Math.floor((3 * Math.floor((gy + 4900 + Math.trunc((gm - 14) / 12)) / 100)) / 4) +
   gd - 32075;
 
 function jd2hijri(jd: number): HijriDate {

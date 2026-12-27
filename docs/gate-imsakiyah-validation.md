@@ -18,20 +18,20 @@ Engine murni astronomis; Kemenag menambah **ihtiyati** (~+2 mnt untuk subuh/dzuh
 
 ---
 
-## A. Ramadan 1448 — contoh 18 Feb 2027 (validasikan vs jadwal Ramadan resmi saat terbit)
+## A. Ramadan 1448 — perkiraan hari pertama, 8 Feb 2027 (validasikan vs jadwal Ramadan resmi saat terbit)
 
 Waktu hasil hitung aplikasi:
 
 | Kota | TZ | Imsak (app) | Kemenag | Selisih | Maghrib (app) | Kemenag | Selisih | Subuh (app) | Isya (app) | Koreksi final |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Jakarta | +7 | 04:29 | ____ | ___ | 18:15 | ____ | ___ | 04:39 | 19:26 | imsak __ / maghrib __ |
-| Bandung | +7 | 04:25 | ____ | ___ | 18:13 | ____ | ___ | 04:35 | 19:24 | imsak __ / maghrib __ |
-| Surabaya | +7 | 04:04 | ____ | ___ | 17:52 | ____ | ___ | 04:14 | 19:03 | imsak __ / maghrib __ |
-| Medan | +7 | 05:10 | ____ | ___ | 18:40 | ____ | ___ | 05:20 | 19:50 | imsak __ / maghrib __ |
-| Pontianak | +7 | 04:25 | ____ | ___ | 18:00 | ____ | ___ | 04:35 | 19:10 | imsak __ / maghrib __ |
-| **Samarinda** | +8 | 04:53 | ____ | ___ | 18:29 | ____ | ___ | 05:03 | 19:39 | imsak __ / maghrib __ |
-| Makassar | +8 | 04:39 | ____ | ___ | 18:24 | ____ | ___ | 04:49 | 19:35 | imsak __ / maghrib __ |
-| Banjarmasin | +8 | 05:01 | ____ | ___ | 18:42 | ____ | ___ | 05:11 | 19:52 | imsak __ / maghrib __ |
+| Jakarta | +7 | 04:26 | ____ | ___ | 18:17 | ____ | ___ | 04:36 | 19:29 | imsak __ / maghrib __ |
+| Bandung | +7 | 04:22 | ____ | ___ | 18:15 | ____ | ___ | 04:32 | 19:27 | imsak __ / maghrib __ |
+| Surabaya | +7 | 04:01 | ____ | ___ | 17:54 | ____ | ___ | 04:11 | 19:07 | imsak __ / maghrib __ |
+| Medan | +7 | 05:10 | ____ | ___ | 18:39 | ____ | ___ | 05:20 | 19:50 | imsak __ / maghrib __ |
+| Pontianak | +7 | 04:24 | ____ | ___ | 18:00 | ____ | ___ | 04:34 | 19:11 | imsak __ / maghrib __ |
+| **Samarinda** | +8 | 04:52 | ____ | ___ | 18:30 | ____ | ___ | 05:02 | 19:41 | imsak __ / maghrib __ |
+| Makassar | +8 | 04:37 | ____ | ___ | 18:25 | ____ | ___ | 04:47 | 19:37 | imsak __ / maghrib __ |
+| Banjarmasin | +8 | 04:59 | ____ | ___ | 18:43 | ____ | ___ | 05:09 | 19:54 | imsak __ / maghrib __ |
 
 ## B. Cek silang cepat — 14 Agustus 2026 (jadwal Kemenag sudah tersedia sekarang)
 

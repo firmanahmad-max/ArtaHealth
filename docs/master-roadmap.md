@@ -174,7 +174,7 @@ Hingga akhir Fase 5 (Idulfitri 2027), ArtaHealth **tidak** mengerjakan: integras
 2026  Jul───Sep : V1 Fondasi (core loop + AI insight)          ── dogfood
       Sep───Okt : V1.5 Silent Killer Guard                     ── 🚀 soft launch
       Okt───Des : V2-A Mode Ramadan + Anchoring Salat + Obat   ── deadline-driven
-2027  Jan       : LIVE Ramadan Mode (≤5 Jan) → PRO + Paket Ramadan
+2027  Jan       : LIVE Ramadan Mode (≤5 Jan) → Paket Ramadan GRATIS (keputusan 27 Des 2026; billing ditinjau setelah musim)
       Jan───Feb : Sadar Gizi inti                              ── sebelum 1 Ramadan
       Feb───Mar : 🕌 RAMADAN — freeze, live-ops, Wrapped
       Apr───Jul : V2-B — Vault+OCR, Family/Lansia, rPPG, Early Warning, Food AI
