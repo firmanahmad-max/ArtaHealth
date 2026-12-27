@@ -1,5 +1,10 @@
 # Paket Ramadan — Validasi Minat (Fase 9 · RW-4a)
 
+> ✅ **KEPUTUSAN 27 Des 2026 (Firman): Paket Ramadan 2027 dirilis GRATIS.** Waitlist diakhiri
+> (`NEXT_PUBLIC_FEATURE_PAKET_INTEREST=0`), `NEXT_PUBLIC_FEATURE_PAYWALL` tetap OFF, §4 (legal, payment,
+> checkout) tidak dikerjakan untuk musim ini. Langkah rilis: `docs/release-checklist-fase9.md`.
+> Isi di bawah = arsip untuk peninjauan setelah musim.
+>
 > Tujuan: buktikan **ada yang mau bayar** sebelum mengurus legal & payment gateway (master-roadmap §5).
 > RW-4a = waitlist **tanpa pembayaran**. Tidak ada data kartu, tidak ada transaksi.
 

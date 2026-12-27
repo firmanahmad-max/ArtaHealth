@@ -9,7 +9,7 @@ keislaman/medis Fase 3 tetap.
 
 ## 1. Kenapa fase ini sekarang
 
-Ramadan 2027 ≈ Februari 2027 — jangkar musiman dengan deadline riil. Menyiapkan 4–5 bulan di muka
+Ramadan 2027 ≈ 8 Feb – 9 Mar 2027 — jangkar musiman dengan deadline riil. Menyiapkan 4–5 bulan di muka
 memberi ruang untuk uji akurasi (imsakiyah 2027), live-ops (pengingat/cron), dan fitur musiman yang
 menaikkan retensi & membuka momen "Paket Ramadan". Semua bagian deterministik bisa dibangun kini;
 yang tersandera (pembayaran Paket Ramadan) = keputusan bisnis Firman.
@@ -24,7 +24,7 @@ yang tersandera (pembayaran Paket Ramadan) = keputusan bisnis Firman.
   hidrasi + konfirmasi tanggal sidang isbat) agar aktivasi mulus saat H-.
 - **RW-3 — Verifikasi imsakiyah 2027 (GERBANG)**: validasi jadwal imsak/maghrib 2027 vs Kemenag
   (±2 mnt) sebelum musim. Keputusan/sumber Firman (gerbang Fase 3 §10).
-- **RW-4 — Paket Ramadan (hook)**: titik tempat fitur premium musiman nanti dipasang (framing +
+- **RW-4 — Paket Ramadan** (**keputusan 27 Des 2026: GRATIS untuk 2027**, tanpa pembayaran). Rencana awal: titik tempat fitur premium musiman nanti dipasang (framing +
   UI), integrasi pembayaran = blocker bisnis Firman.
 - **RW-5 — Live-ops**: kesiapan `send-reminders` (sahur/berbuka) + secret + smoke-test push musiman.
 

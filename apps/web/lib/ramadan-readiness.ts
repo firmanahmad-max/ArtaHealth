@@ -2,7 +2,7 @@
 import { ramadanReadiness, type RamadanReadiness } from "@arta/core";
 import { db } from "./db";
 import { getActiveProfileId } from "./sync";
-import { getFastingSettings } from "./fasting";
+import { getFastingSettings, ramadanRange } from "./fasting";
 import { featureMedication } from "./features";
 
 /**
@@ -19,9 +19,10 @@ const daysBetween = (fromKey: string, toKey: string): number =>
 
 export async function ramadanReadinessData(): Promise<RamadanReadiness | null> {
   const s = await getFastingSettings();
-  if (!s.ramadanEnabled || !s.ramadanStart) return null;
+  const range = ramadanRange(s);
+  if (!s.ramadanEnabled || !range) return null;
   const today = todayKey();
-  if (today >= s.ramadanStart) return null; // sudah mulai → kartu aktif yang ambil alih
+  if (today >= range.start) return null; // sudah mulai → kartu aktif yang ambil alih
 
   const pid = await getActiveProfileId();
   const medsOn = featureMedication();
@@ -30,7 +31,7 @@ export async function ramadanReadinessData(): Promise<RamadanReadiness | null> {
     : false;
 
   return ramadanReadiness({
-    daysUntilStart: daysBetween(today, s.ramadanStart),
+    daysUntilStart: daysBetween(today, range.start),
     hasLocation: s.latitude != null && s.longitude != null,
     medicalAcknowledged: !!s.medicalAckAt,
     medicationModuleOn: medsOn,

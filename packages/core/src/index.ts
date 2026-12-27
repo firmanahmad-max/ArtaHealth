@@ -19,6 +19,7 @@ export * from "./fasting/ramadan-menu.ts";
 export * from "./fasting/ramadan-readiness.ts";
 export * from "./fasting/imsakiyah-verify.ts";
 export * from "./fasting/hijri.ts";
+export * from "./fasting/ramadan-dates.ts";
 export * from "./medication.ts";
 export * from "./nutrition.ts";
 export * from "./nutrition-extract.ts";

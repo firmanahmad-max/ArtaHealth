@@ -1,8 +1,8 @@
 "use client";
 import {
   computePrayerTimes, ramadanFastingProgress,
-  gregorianToHijri, sunnahFastingOn, isoWeekdayOf,
-  type PrayerTimes, type RamadanProgress, type HijriDate, type SunnahSchedule,
+  gregorianToHijri, sunnahFastingOn, isoWeekdayOf, effectiveFasting, isPlausibleRamadanRange,
+  type PrayerTimes, type RamadanProgress, type HijriDate, type SunnahSchedule, type RamadanRange,
 } from "@arta/core";
 import { db, type LocalFastingSettings, type LocalFastingDay } from "./db";
 import { flushOutbox, getActiveProfileId } from "./sync";
@@ -81,21 +81,28 @@ export async function fastingStatusFor(dateKey: string): Promise<LocalFastingDay
   return db.fasting_days.get(`${profileId}:${dateKey}`);
 }
 
-/** Mode Ramadan aktif untuk tanggal ini? (enabled + dateKey dalam [start,end]) */
-export function isRamadanActiveOn(s: LocalFastingSettings, dateKey: string): boolean {
-  return s.ramadanEnabled && s.ramadanStart != null && s.ramadanEnd != null &&
-    dateKey >= s.ramadanStart && dateKey <= s.ramadanEnd;
+/**
+ * Rentang Ramadan tersimpan bila wajar; null bila belum diatur ATAU jelas bukan Ramadan (versi lama
+ * mengisi "hari ini" sebagai tanggal mulai) → rekap/menu/laporan tak dibuat dari tanggal yang salah.
+ */
+export function ramadanRange(s: LocalFastingSettings): RamadanRange | null {
+  if (!s.ramadanStart || !s.ramadanEnd || !isPlausibleRamadanRange(s.ramadanStart, s.ramadanEnd)) return null;
+  return { start: s.ramadanStart, end: s.ramadanEnd };
 }
 
 /**
  * Status puasa EFEKTIF hari ini: baris eksplisit menang; bila tak ada & Mode
- * Ramadan aktif → DEFAULT puasa (§3.1 "Default 'Puasa' selama Ramadan").
+ * Ramadan aktif → DEFAULT puasa (§3.1 "Default 'Puasa' selama Ramadan"). Aturannya di
+ * @arta/core effectiveFasting — dipakai juga oleh send-reminders.
  */
 export async function isFastingToday(): Promise<boolean> {
   const key = todayKey();
   const row = await fastingStatusFor(key);
-  if (row) return row.status === "fasting";
-  return isRamadanActiveOn(await getFastingSettings(), key);
+  const s = await getFastingSettings();
+  return effectiveFasting({
+    dateKey: key, dayStatus: row?.status,
+    ramadanEnabled: s.ramadanEnabled, ramadanStart: s.ramadanStart, ramadanEnd: s.ramadanEnd,
+  });
 }
 
 /** Aktifkan Mode Ramadan dengan tanggal (dikonfirmasi user — sidang isbat, §4). */

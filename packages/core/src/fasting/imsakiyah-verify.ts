@@ -6,7 +6,7 @@
  */
 
 export interface ImsakiyahCompareRow {
-  label: string;        // konteks baris, mis. "Jakarta · 2027-02-18 · imsak"
+  label: string;        // konteks baris, mis. "Jakarta · 2027-02-08 · imsak"
   appMinutes: number;   // waktu app (menit sejak tengah malam lokal)
   refMinutes: number;   // waktu referensi Kemenag (menit sejak tengah malam lokal)
 }

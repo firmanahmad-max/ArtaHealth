@@ -2,7 +2,7 @@
 import { ramadanWrapped, type RamadanWrapped, type FastingDayEntry } from "@arta/core";
 import { db } from "./db";
 import { getActiveProfileId } from "./sync";
-import { getFastingSettings } from "./fasting";
+import { getFastingSettings, ramadanRange } from "./fasting";
 
 /**
  * Ramadan Wrapped (Fase 9 · RW-1) — rakit rekap dari rentang Ramadan yang tersimpan (settings) +
@@ -19,19 +19,18 @@ const todayKey = (): string => {
 };
 
 export async function ramadanWrappedData(nowKey = todayKey()): Promise<RamadanWrapped | null> {
-  const s = await getFastingSettings();
-  if (!s.ramadanStart || !s.ramadanEnd) return null;
-  const effectiveEnd = s.ramadanEnd < nowKey ? s.ramadanEnd : nowKey; // min(ramadanEnd, hari ini)
+  const range = ramadanRange(await getFastingSettings());
+  if (!range) return null;
+  const effectiveEnd = range.end < nowKey ? range.end : nowKey; // min(akhir Ramadan, hari ini)
   const pid = await getActiveProfileId();
   const entries: FastingDayEntry[] = (await db.fasting_days.toArray())
     .filter((r) => r.profileId === pid)
     .map((r) => ({ date: r.date, status: r.status }));
-  return ramadanWrapped({ entries, startDate: s.ramadanStart, endDate: effectiveEnd });
+  return ramadanWrapped({ entries, startDate: range.start, endDate: effectiveEnd });
 }
 
 /** Konteks untuk kartu gambar: awal Ramadan (tahun Hijriah) + apakah masih berjalan. */
 export async function ramadanWrappedContext(nowKey = todayKey()): Promise<{ startDate: string; inProgress: boolean } | null> {
-  const s = await getFastingSettings();
-  if (!s.ramadanStart || !s.ramadanEnd) return null;
-  return { startDate: s.ramadanStart, inProgress: nowKey < s.ramadanEnd };
+  const range = ramadanRange(await getFastingSettings());
+  return range && { startDate: range.start, inProgress: nowKey < range.end };
 }

@@ -4,6 +4,7 @@ import { parseWhatsNewSeen, pendingWhatsNew, serializeWhatsNewSeen } from "@arta
 import {
   featureFocus, featureWearable, featureRadar, featureSatuSehat, featureQuickLog, featureNotifPrefs,
   featureRamadan, featureRamadanReadiness, featureRamadanMenu, featureFastingReport, featureRamadanWrapped,
+  featurePaketInterest, featurePaywall,
 } from "@/lib/features";
 
 /**
@@ -38,6 +39,13 @@ const ENTRIES: Entry[] = [
   },
   // Musim Ramadan 2027 — muncul otomatis begitu flag musimannya dinyalakan.
   { id: "ramadan-readiness", since: "2027-02", icon: "🌙", title: "Menuju Ramadan", blurb: "Hitung mundur & checklist persiapan puasa.", on: () => featureRamadan() && featureRamadanReadiness() },
+  {
+    // Kabar yang dijanjikan ke peserta waitlist; baru tampil setelah waitlist ditutup.
+    id: "paket-gratis", since: "2027-01", icon: "🎁", title: "Paket Ramadan gratis",
+    blurb: "Fitur Ramadan tahun ini terbuka untuk semua, tanpa biaya & langganan.",
+    on: () => featureRamadan() && !featurePaketInterest() && !featurePaywall() &&
+      (featureRamadanMenu() || featureFastingReport() || featureRamadanWrapped()),
+  },
   { id: "ramadan-menu", since: "2027-02", icon: "🍽️", title: "Menu Sahur & Berbuka", blurb: "Ide menu harian yang menyesuaikan kondisi kesehatanmu.", on: () => featureRamadan() && featureRamadanMenu() },
   { id: "fasting-report", since: "2027-02", icon: "🩺", title: "Laporan Puasa untuk dokter", blurb: "Ringkas gula, tensi & obat selama puasa untuk dibawa konsultasi.", on: () => featureRamadan() && featureFastingReport() },
   { id: "ramadan-wrapped", since: "2027-02", icon: "✨", title: "Ramadan Wrapped", blurb: "Rekap perjalanan puasamu, siap dikenang.", on: () => featureRamadan() && featureRamadanWrapped() },

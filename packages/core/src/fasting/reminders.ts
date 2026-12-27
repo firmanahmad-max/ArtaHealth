@@ -51,6 +51,12 @@ export function buildSahurReminder(input: SahurReminderInput): SahurReminder | n
 }
 
 /**
+ * Lebar jendela pengingat berbuka. HARUS 60 = selang cron `send-reminders`: jendela lebih sempit
+ * bisa jatuh di antara dua putaran (30 menit → Surabaya, Medan, Denpasar, Jayapura tak pernah kena).
+ */
+export const IFTAR_REMINDER_OFFSET_MIN = 60;
+
+/**
  * Pengingat berbuka (iftar) — deterministik, pelengkap sahur untuk Ramadan live-ops (RW-5).
  * Mengikuti guardrail push: isi personal (waktu maghrib nyata + hitung mundur + saran hidrasi
  * bertahap), bukan alarm generik. Pengiriman (cron/Edge Function) memanggil dgn maghrib server-side;
@@ -61,7 +67,7 @@ export interface IftarReminderInput {
   nowMinutes: number;
   /** waktu maghrib/berbuka (menit sejak tengah malam) */
   maghribMinutes: number;
-  /** menit sebelum maghrib untuk mulai mengingatkan (default 30) */
+  /** menit sebelum maghrib untuk mulai mengingatkan (server: IFTAR_REMINDER_OFFSET_MIN) */
   reminderOffsetMin: number;
   /** hidrasi hari puasa ini (opsional) — untuk saran personal berbuka */
   hydration?: { totalMl: number; targetMl: number };

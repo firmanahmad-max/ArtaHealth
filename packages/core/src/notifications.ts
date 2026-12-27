@@ -41,6 +41,8 @@ export interface ReminderOptions {
    * seperti "sudah terkirim" → mesin beralih ke kategori berikutnya yang masih relevan.
    */
   mutedKinds?: readonly string[];
+  /** Hari ini berpuasa → jangan ajak minum di siang hari (sahur & berbuka punya pengingat sendiri). */
+  fasting?: boolean;
 }
 
 /** Rentetan minimum agar pengingat kebiasaan memakai pesan rentetan. */
@@ -64,7 +66,7 @@ export function buildReminder(ctx: InsightContext, opts: ReminderOptions): Remin
   const sent = new Set<string>([...alreadySentToday, ...(opts.mutedKinds ?? [])]);
 
   // 1) Hidrasi — paling actionable, dikirim sore saat masih sempat dikejar
-  if (!sent.has("hydration") && ctx.hydration && hour >= 14 && hour < 19) {
+  if (!opts.fasting && !sent.has("hydration") && ctx.hydration && hour >= 14 && hour < 19) {
     const sisa = ctx.hydration.targetMl - ctx.hydration.totalMl;
     // target tercapai → tidak ada alasan mengganggu
     if (sisa >= 250) {

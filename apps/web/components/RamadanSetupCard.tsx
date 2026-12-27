@@ -2,62 +2,87 @@
 import { useState } from "react";
 import { useLiveQuery } from "dexie-react-hooks";
 import { useToast } from "@arta/design-system";
-import { getFastingSettings, enableRamadan, disableRamadan, ramadanProgress } from "@/lib/fasting";
+import { ramadanEstimate, isPlausibleRamadanRange, addDaysKey } from "@arta/core";
+import { getFastingSettings, enableRamadan, disableRamadan, ramadanProgress, ramadanRange } from "@/lib/fasting";
+import { todayKey } from "@/lib/habits";
 
 /**
  * Aktivasi Mode Ramadan (addendum-ramadan §3.1) + progres puasa (§7).
  * Tanggal DIKONFIRMASI user (sidang isbat — aplikasi tak sok tahu, §4). Saat
  * aktif, seluruh engine hari itu default puasa & menampilkan "X/Y hari puasa"
  * sebagai pencapaian (hari not_fasting transparan, bukan kecacatan).
+ *
+ * Nilai awal = perkiraan Ramadan berikutnya (@arta/core ramadanEstimate), BUKAN hari ini. Rentang
+ * yang jelas bukan Ramadan ditolak; yang telanjur tersimpan dari versi lama diminta diperbarui.
  */
 
-const isoDate = (d: Date) =>
-  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-const addDays = (iso: string, n: number) => {
-  const d = new Date(`${iso}T00:00:00`);
-  d.setDate(d.getDate() + n);
-  return isoDate(d);
-};
+const tanggal = (key: string) =>
+  new Date(`${key}T00:00:00`).toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" });
+
+/** Kartu "aktif" bertahan sampai ini setelah Ramadan usai, lalu menawarkan Ramadan berikutnya. */
+const KEEP_AFTER_END_DAYS = 30;
 
 export function RamadanSetupCard() {
   const { show } = useToast();
   const settings = useLiveQuery(() => getFastingSettings(), []);
   const progress = useLiveQuery(() => ramadanProgress(), []);
-  const today = isoDate(new Date());
-  const [start, setStart] = useState(today);
-  const [end, setEnd] = useState(addDays(today, 29));
+  // null = belum diubah pengguna → pakai nilai awal di bawah
+  const [startEdit, setStart] = useState<string | null>(null);
+  const [endEdit, setEnd] = useState<string | null>(null);
+  const [editing, setEditing] = useState(false);
 
   if (!settings) return null;
 
-  if (settings.ramadanEnabled) {
+  const today = todayKey();
+  const saved = ramadanRange(settings);
+  const active = settings.ramadanEnabled && saved != null && today <= addDaysKey(saved.end, KEEP_AFTER_END_DAYS);
+  const wrongDates = settings.ramadanEnabled && saved == null;
+  const estimate = ramadanEstimate(today);
+  const initial = saved && today <= saved.end ? saved : estimate;
+  const start = startEdit ?? initial.start;
+  const end = endEdit ?? initial.end;
+
+  // Harus SEBELUM return di bawah: tombol Nonaktifkan memakainya (dulu di bawah → ReferenceError).
+  const disable = async () => { await disableRamadan(); show({ message: "Mode Ramadan dinonaktifkan" }); };
+
+  if (active && !editing) {
     return (
       <div style={card}>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
           <p style={{ fontSize: 13, fontWeight: 700, color: "var(--ah-text-primary)" }}>🌙 Mode Ramadan aktif</p>
-          <button onClick={() => void disable()} style={ghost}>Nonaktifkan</button>
+          <div style={{ display: "flex", gap: 6 }}>
+            {today <= saved.end && <button onClick={() => setEditing(true)} style={ghost}>Ubah tanggal</button>}
+            <button onClick={() => void disable()} style={ghost}>Nonaktifkan</button>
+          </div>
         </div>
         {progress && progress.elapsed > 0 && (
           <p style={{ fontSize: 20, fontWeight: 800, color: "var(--ah-text-primary)", fontVariantNumeric: "tabular-nums" }}>
             🔥 {progress.fasted}/{progress.elapsed} <span style={{ fontSize: 13, fontWeight: 600, color: "var(--ah-text-secondary)" }}>hari puasa</span>
           </p>
         )}
-        <p style={{ fontSize: 11, color: "var(--ah-text-tertiary)" }}>{settings.ramadanStart} – {settings.ramadanEnd}</p>
+        <p style={{ fontSize: 11, color: "var(--ah-text-tertiary)" }}>{tanggal(saved.start)} – {tanggal(saved.end)}</p>
       </div>
     );
   }
 
   const activate = async () => {
     if (end < start) { show({ variant: "info", message: "Tanggal selesai harus setelah mulai." }); return; }
+    if (!isPlausibleRamadanRange(start, end)) {
+      show({ variant: "info", message: `Tanggal terlalu jauh dari perkiraan Ramadan (${tanggal(estimate.start)} – ${tanggal(estimate.end)}).` });
+      return;
+    }
     await enableRamadan(start, end);
-    show({ message: "Mode Ramadan aktif 🌙" });
+    setStart(null); setEnd(null); setEditing(false);
+    show({ message: active ? "Tanggal Ramadan diperbarui 🌙" : "Mode Ramadan aktif 🌙" });
   };
-  const disable = async () => { await disableRamadan(); show({ message: "Mode Ramadan dinonaktifkan" }); };
 
   return (
     <div style={card}>
-      <p style={{ fontSize: 13, fontWeight: 700, color: "var(--ah-text-primary)" }}>🌙 Ramadan sebentar lagi</p>
+      <p style={{ fontSize: 13, fontWeight: 700, color: "var(--ah-text-primary)" }}>🌙 {editing ? "Ubah tanggal Ramadan" : "Ramadan sebentar lagi"}</p>
       <p style={{ fontSize: 12, color: "var(--ah-text-secondary)", lineHeight: 1.5 }}>
-        Siapkan mode puasa? Seluruh pengingat & skor akan menyesuaikan konteks puasa.
+        {wrongDates
+          ? "Tanggal yang tersimpan tidak cocok dengan Ramadan. Periksa tanggal di bawah, lalu aktifkan lagi."
+          : "Siapkan mode puasa? Seluruh pengingat & skor akan menyesuaikan konteks puasa."}
       </p>
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
         <label style={label}>Mulai
@@ -67,9 +92,10 @@ export function RamadanSetupCard() {
           <input type="date" value={end} onChange={(e) => setEnd(e.target.value)} style={input} />
         </label>
       </div>
-      <button onClick={() => void activate()} style={primary}>Aktifkan Mode Ramadan</button>
+      <button onClick={() => void activate()} style={primary}>{editing ? "Simpan tanggal" : "Aktifkan Mode Ramadan"}</button>
+      {editing && <button onClick={() => { setStart(null); setEnd(null); setEditing(false); }} style={ghost}>Batal</button>}
       <p style={{ fontSize: 10, color: "var(--ah-text-tertiary)", lineHeight: 1.5 }}>
-        Tanggal dikonfirmasi Anda (mengikuti sidang isbat) — bisa diubah kapan saja.
+        Tanggal ini perkiraan — sesuaikan setelah sidang isbat. Bisa diubah kapan saja.
       </p>
     </div>
   );
