@@ -148,7 +148,7 @@ export default function ChatPage() {
                   alignSelf: m.role === "user" ? "flex-end" : "flex-start",
                   maxWidth: "86%",
                   background: m.role === "user"
-                    ? "var(--ah-gradient-hero)"
+                    ? "var(--ah-gradient-cta)"
                     : m.redFlag ? "var(--ah-surface-2)" : "var(--ah-surface-1)",
                   border: m.redFlag ? "1.5px solid var(--ah-score-low)" : "1px solid var(--ah-border)",
                   borderRadius: "var(--ah-r-inner)",
@@ -220,7 +220,7 @@ export default function ChatPage() {
             aria-label="Kirim"
             style={{
               width: 44, height: 44, borderRadius: "var(--ah-r-full)", border: "none", cursor: "pointer",
-              background: "var(--ah-gradient-hero)", color: "#fff", fontSize: 16, fontWeight: 700,
+              background: "var(--ah-gradient-cta)", color: "#fff", fontSize: 16, fontWeight: 700,
               opacity: busy || !input.trim() ? 0.5 : 1,
             }}
           >

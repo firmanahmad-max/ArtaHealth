@@ -197,7 +197,7 @@ export default function OnboardingPage() {
 
 const btnPrimary: React.CSSProperties = {
   minHeight: 48, borderRadius: "var(--ah-r-inner)", border: "none",
-  background: "var(--ah-gradient-hero)", color: "#fff", fontSize: 14, fontWeight: 700, cursor: "pointer", marginTop: 6,
+  background: "var(--ah-gradient-cta)", color: "#fff", fontSize: 14, fontWeight: 700, cursor: "pointer", marginTop: 6,
 };
 const btnGhost: React.CSSProperties = {
   minHeight: 44, border: "none", background: "transparent", color: "var(--ah-text-tertiary)", fontSize: 13, fontWeight: 600, cursor: "pointer",

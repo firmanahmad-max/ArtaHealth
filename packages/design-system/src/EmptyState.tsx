@@ -21,7 +21,7 @@ export function EmptyState({ icon = "🤖", title, description, ctaLabel, onCta 
           onClick={onCta}
           style={{
             marginTop: 6, minHeight: 44, padding: "0 20px", borderRadius: "var(--ah-r-full)",
-            border: "none", background: "var(--ah-gradient-hero)", color: "#fff",
+            border: "none", background: "var(--ah-gradient-cta)", color: "#fff",
             fontSize: 13, fontWeight: 700, cursor: "pointer",
           }}
         >

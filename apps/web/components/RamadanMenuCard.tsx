@@ -120,7 +120,7 @@ const chip = (active: boolean): React.CSSProperties => ({
 });
 const primaryBtn: React.CSSProperties = {
   flex: 1, minHeight: 40, borderRadius: "var(--ah-r-full)", border: "none", cursor: "pointer",
-  background: "var(--ah-gradient-hero)", color: "#fff", fontSize: 12.5, fontWeight: 700,
+  background: "var(--ah-gradient-cta)", color: "#fff", fontSize: 12.5, fontWeight: 700,
 };
 const ghostBtn: React.CSSProperties = {
   minHeight: 40, padding: "0 14px", borderRadius: "var(--ah-r-full)", cursor: "pointer",

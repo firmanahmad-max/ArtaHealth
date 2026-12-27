@@ -40,7 +40,7 @@ export function BottomNav({ items, activeKey, onSelect }: BottomNavProps) {
               style={{
                 width: 52, height: 52, marginTop: -22,
                 borderRadius: "var(--ah-r-full)", border: "none",
-                background: "var(--ah-gradient-hero)", color: "#fff",
+                background: "var(--ah-gradient-cta)", color: "#fff",
                 fontSize: 24, fontWeight: 700, cursor: "pointer",
                 boxShadow: "0 6px 20px rgba(59,130,246,.35)",
                 display: "flex", alignItems: "center", justifyContent: "center",

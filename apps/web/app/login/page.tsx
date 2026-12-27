@@ -140,7 +140,7 @@ function Shell({ children }: { children: React.ReactNode }) {
 const btnBase: React.CSSProperties = {
   minHeight: 48, borderRadius: "var(--ah-r-inner)", fontSize: 14, fontWeight: 700, cursor: "pointer",
 };
-const btnPrimary: React.CSSProperties = { ...btnBase, border: "none", background: "var(--ah-gradient-hero)", color: "#fff" };
+const btnPrimary: React.CSSProperties = { ...btnBase, border: "none", background: "var(--ah-gradient-cta)", color: "#fff" };
 const btnSecondary: React.CSSProperties = { ...btnBase, border: "1px solid var(--ah-border)", background: "var(--ah-surface-1)", color: "var(--ah-text-primary)" };
 const btnGhost: React.CSSProperties = { ...btnBase, border: "none", background: "transparent", color: "var(--ah-cyan)", minHeight: 44 };
 const label: React.CSSProperties = { display: "flex", flexDirection: "column", gap: 6, fontSize: 12, fontWeight: 600, color: "var(--ah-text-secondary)" };

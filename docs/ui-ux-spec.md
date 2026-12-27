@@ -45,6 +45,9 @@ Dari prototipe, keputusan desain berikut **dikunci sebagai identitas** dan tidak
   --ah-cyan:    #22D3EE;
   --ah-purple:  #8B5CF6;
   --ah-gradient-hero: linear-gradient(135deg, #3B82F6 0%, #22D3EE 50%, #8B5CF6 100%);
+  /* Latar untuk TEKS PUTIH (tombol, chip aktif, badge): hero digelapkan, kontras min. 4.89:1 di semua titik (WCAG AA >= 4.5).
+     --ah-gradient-hero khusus dekorasi tanpa teks (cincin, bar); kontras putihnya hanya 1.8:1 di cyan. */
+  --ah-gradient-cta: linear-gradient(135deg, #2563EB 0%, #077A9E 50%, #7C3AED 100%);
   --ah-gradient-soft: linear-gradient(135deg, rgba(59,130,246,.16), rgba(139,92,246,.16));
 
   /* ---- Teks ---- */

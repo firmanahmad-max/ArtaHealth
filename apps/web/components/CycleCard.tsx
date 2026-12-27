@@ -100,7 +100,7 @@ const input: React.CSSProperties = {
 };
 const primaryBtn: React.CSSProperties = {
   minHeight: 44, padding: "0 16px", borderRadius: "var(--ah-r-full)", border: "none",
-  background: "var(--ah-gradient-hero)", color: "#fff", fontSize: 13, fontWeight: 700, cursor: "pointer",
+  background: "var(--ah-gradient-cta)", color: "#fff", fontSize: 13, fontWeight: 700, cursor: "pointer",
 };
 const row: React.CSSProperties = {
   display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10,

@@ -18,7 +18,7 @@ export const Interactive: Story = {
       <div style={{ minHeight: 300, padding: 16 }}>
         <button
           onClick={() => setOpen(true)}
-          style={{ minHeight: 48, padding: "0 20px", borderRadius: "var(--ah-r-full)", border: "none", background: "var(--ah-gradient-hero)", color: "#fff", fontWeight: 700, cursor: "pointer" }}
+          style={{ minHeight: 48, padding: "0 20px", borderRadius: "var(--ah-r-full)", border: "none", background: "var(--ah-gradient-cta)", color: "#fff", fontWeight: 700, cursor: "pointer" }}
         >
           Buka Sheet
         </button>

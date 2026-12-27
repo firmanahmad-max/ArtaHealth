@@ -116,7 +116,7 @@ const title: React.CSSProperties = { fontSize: 13, fontWeight: 700, color: "var(
 const desc: React.CSSProperties = { fontSize: 11, color: "var(--ah-text-secondary)", lineHeight: 1.4 };
 const primaryBtn: React.CSSProperties = {
   minHeight: 44, padding: "0 16px", borderRadius: "var(--ah-r-full)", border: "none",
-  background: "var(--ah-gradient-hero)", color: "#fff", fontSize: 13, fontWeight: 700, cursor: "pointer",
+  background: "var(--ah-gradient-cta)", color: "#fff", fontSize: 13, fontWeight: 700, cursor: "pointer",
 };
 const ghostBtn: React.CSSProperties = {
   minHeight: 44, padding: "0 14px", borderRadius: "var(--ah-r-full)",

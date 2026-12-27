@@ -282,7 +282,7 @@ const addBtn: React.CSSProperties = {
 };
 const nudgeBtn: React.CSSProperties = {
   minHeight: 36, padding: "0 12px", borderRadius: "var(--ah-r-full)", border: "none",
-  background: "var(--ah-gradient-hero)", color: "#fff", fontSize: 12, fontWeight: 700, cursor: "pointer", whiteSpace: "nowrap",
+  background: "var(--ah-gradient-cta)", color: "#fff", fontSize: 12, fontWeight: 700, cursor: "pointer", whiteSpace: "nowrap",
 };
 const redFlagBox: React.CSSProperties = {
   background: "var(--ah-score-low)", borderRadius: "var(--ah-r-inner)", padding: 12,

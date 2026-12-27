@@ -179,7 +179,7 @@ export function NutritionScanCard() {
                 key={e.id} onClick={() => setEaterId(e.id)} aria-pressed={eaterId === e.id}
                 style={{
                   minHeight: 28, padding: "0 12px", borderRadius: "var(--ah-r-full)", border: "none", cursor: "pointer",
-                  background: eaterId === e.id ? "var(--ah-gradient-hero)" : "transparent",
+                  background: eaterId === e.id ? "var(--ah-gradient-cta)" : "transparent",
                   color: eaterId === e.id ? "#fff" : "var(--ah-text-secondary)", fontSize: 11, fontWeight: 700,
                 }}
               >
@@ -503,7 +503,7 @@ function FormToggle({ value, onChange, options }: {
         <button key={v} onClick={() => onChange(v)} aria-pressed={value === v}
           style={{
             minHeight: 30, padding: "0 12px", borderRadius: "var(--ah-r-full)", border: "none", cursor: "pointer",
-            background: value === v ? "var(--ah-gradient-hero)" : "transparent",
+            background: value === v ? "var(--ah-gradient-cta)" : "transparent",
             color: value === v ? "#fff" : "var(--ah-text-secondary)", fontSize: 11, fontWeight: 700,
           }}>
           {label}
@@ -545,7 +545,7 @@ const input: React.CSSProperties = {
 };
 const primaryBtn: React.CSSProperties = {
   minHeight: 44, borderRadius: "var(--ah-r-full)", border: "none",
-  background: "var(--ah-gradient-hero)", color: "#fff", fontSize: 13, fontWeight: 700, cursor: "pointer",
+  background: "var(--ah-gradient-cta)", color: "#fff", fontSize: 13, fontWeight: 700, cursor: "pointer",
 };
 const secondaryBtn: React.CSSProperties = {
   minHeight: 44, padding: "0 16px", borderRadius: "var(--ah-r-full)", border: "1px solid var(--ah-border)",
