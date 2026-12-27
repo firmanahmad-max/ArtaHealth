@@ -285,7 +285,7 @@ const nudgeBtn: React.CSSProperties = {
   background: "var(--ah-gradient-cta)", color: "#fff", fontSize: 12, fontWeight: 700, cursor: "pointer", whiteSpace: "nowrap",
 };
 const redFlagBox: React.CSSProperties = {
-  background: "var(--ah-score-low)", borderRadius: "var(--ah-r-inner)", padding: 12,
+  background: "var(--ah-danger-bg)", borderRadius: "var(--ah-r-inner)", padding: 12,
   display: "flex", flexDirection: "column", gap: 4,
 };
 const disclaimer: React.CSSProperties = {

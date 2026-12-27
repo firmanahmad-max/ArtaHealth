@@ -17,6 +17,8 @@
 
   --ah-score-excellent: #34D399; --ah-score-good: #22D3EE;
   --ah-score-fair: #FBBF24; --ah-score-low: #F87171;
+  /* Latar peringatan darurat berteks putih (min. 5.2:1, termasuk opacity .95). --ah-score-low terlalu terang untuk ini (2.8:1). */
+  --ah-danger-bg: #C81E1E;
 
   --ah-sleep: #818CF8; --ah-hydration: #38BDF8; --ah-activity: #2DD4BF;
   --ah-nutrition: #FB923C; --ah-mood: #F472B6; --ah-heart: #FB7185; --ah-medical: #A78BFA;
