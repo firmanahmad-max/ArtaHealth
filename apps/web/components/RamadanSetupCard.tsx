@@ -87,7 +87,7 @@ const input: React.CSSProperties = {
 };
 const primary: React.CSSProperties = {
   minHeight: 44, borderRadius: "var(--ah-r-full)", border: "none",
-  background: "var(--ah-gradient-hero)", color: "#fff", fontSize: 13, fontWeight: 700, cursor: "pointer",
+  background: "var(--ah-gradient-cta)", color: "#fff", fontSize: 13, fontWeight: 700, cursor: "pointer",
 };
 const ghost: React.CSSProperties = {
   minHeight: 30, padding: "0 12px", borderRadius: "var(--ah-r-full)", border: "1px solid var(--ah-border)",

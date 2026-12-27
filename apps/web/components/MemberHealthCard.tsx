@@ -122,5 +122,5 @@ const input: React.CSSProperties = {
 };
 const primaryBtn: React.CSSProperties = {
   minHeight: 40, borderRadius: "var(--ah-r-full)", border: "none",
-  background: "var(--ah-gradient-hero)", color: "#fff", fontSize: 12, fontWeight: 700, cursor: "pointer",
+  background: "var(--ah-gradient-cta)", color: "#fff", fontSize: 12, fontWeight: 700, cursor: "pointer",
 };

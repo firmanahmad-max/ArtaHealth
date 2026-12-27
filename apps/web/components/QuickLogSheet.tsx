@@ -394,7 +394,7 @@ const bigOption: React.CSSProperties = {
 };
 const btnPrimary: React.CSSProperties = {
   minHeight: 48, borderRadius: "var(--ah-r-inner)", border: "none",
-  background: "var(--ah-gradient-hero)", color: "#fff", fontSize: 14, fontWeight: 700, cursor: "pointer",
+  background: "var(--ah-gradient-cta)", color: "#fff", fontSize: 14, fontWeight: 700, cursor: "pointer",
 };
 const label: React.CSSProperties = { display: "flex", flexDirection: "column", gap: 6, fontSize: 12, fontWeight: 600, color: "var(--ah-text-secondary)" };
 const hint: React.CSSProperties = { fontSize: 11, color: "var(--ah-text-tertiary)", lineHeight: 1.4 };

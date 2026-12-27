@@ -97,7 +97,7 @@ export function FoodDiaryCard() {
           <button key={v} onClick={() => setMeal(v)} aria-pressed={meal === v}
             style={{
               minHeight: 30, padding: "0 12px", borderRadius: "var(--ah-r-full)", border: "none", cursor: "pointer",
-              background: meal === v ? "var(--ah-gradient-hero)" : "transparent",
+              background: meal === v ? "var(--ah-gradient-cta)" : "transparent",
               color: meal === v ? "#fff" : "var(--ah-text-secondary)", fontSize: 11, fontWeight: 700,
             }}>
             {label}
@@ -180,7 +180,7 @@ const input: React.CSSProperties = {
 };
 const primaryBtn: React.CSSProperties = {
   minHeight: 44, borderRadius: "var(--ah-r-full)", border: "none",
-  background: "var(--ah-gradient-hero)", color: "#fff", fontSize: 13, fontWeight: 700, cursor: "pointer",
+  background: "var(--ah-gradient-cta)", color: "#fff", fontSize: 13, fontWeight: 700, cursor: "pointer",
 };
 const secondaryBtn: React.CSSProperties = {
   minHeight: 44, padding: "0 16px", borderRadius: "var(--ah-r-full)", border: "1px solid var(--ah-border)",

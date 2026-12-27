@@ -43,6 +43,6 @@ const card: React.CSSProperties = {
 };
 const btn: React.CSSProperties = {
   minHeight: 40, borderRadius: "var(--ah-r-full)", border: "none", alignSelf: "flex-start",
-  padding: "0 16px", background: "var(--ah-gradient-hero)", color: "#fff",
+  padding: "0 16px", background: "var(--ah-gradient-cta)", color: "#fff",
   fontSize: 13, fontWeight: 700, cursor: "pointer",
 };

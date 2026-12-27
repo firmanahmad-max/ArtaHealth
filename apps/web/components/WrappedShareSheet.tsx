@@ -77,4 +77,4 @@ const btn: React.CSSProperties = {
   flex: 1, padding: "9px 10px", borderRadius: "var(--ah-r-chip)", cursor: "pointer", fontSize: 12, fontWeight: 700,
   background: "var(--ah-surface-2)", color: "var(--ah-text-primary)", border: "1px solid var(--ah-border)",
 };
-const primary: React.CSSProperties = { background: "var(--ah-gradient-hero)", color: "#fff", border: "none" };
+const primary: React.CSSProperties = { background: "var(--ah-gradient-cta)", color: "#fff", border: "none" };

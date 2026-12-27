@@ -200,7 +200,7 @@ const card: React.CSSProperties = {
   borderRadius: "var(--ah-r-card)", padding: 14, display: "flex", flexDirection: "column", gap: 14,
 };
 const levelBadge: React.CSSProperties = {
-  width: 52, height: 52, borderRadius: "50%", flexShrink: 0, background: "var(--ah-gradient-hero)",
+  width: 52, height: 52, borderRadius: "50%", flexShrink: 0, background: "var(--ah-gradient-cta)",
   color: "#fff", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 1,
 };
 const barTrack: React.CSSProperties = {

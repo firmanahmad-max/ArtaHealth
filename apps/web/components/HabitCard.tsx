@@ -161,7 +161,7 @@ export function HabitCard() {
             disabled={busy || name.trim().length === 0 || days.length === 0}
             style={{
               minHeight: 48, borderRadius: "var(--ah-r-inner)", border: "none",
-              background: "var(--ah-gradient-hero)", color: "#fff", fontSize: 14, fontWeight: 700, cursor: "pointer",
+              background: "var(--ah-gradient-cta)", color: "#fff", fontSize: 14, fontWeight: 700, cursor: "pointer",
               opacity: !busy && name.trim() && days.length > 0 ? 1 : 0.5,
             }}
           >

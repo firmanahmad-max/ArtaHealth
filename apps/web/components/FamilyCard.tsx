@@ -129,7 +129,7 @@ export function FamilyCard() {
               <div style={{ display: "inline-flex", gap: 4, background: "var(--ah-surface-1)", borderRadius: "var(--ah-r-full)", padding: 3, marginTop: 4 }}>
                 {([["male", "Pria"], ["female", "Wanita"]] as const).map(([v, label]) => (
                   <button key={v} onClick={() => setSex(sex === v ? "" : v)} aria-pressed={sex === v}
-                    style={{ minHeight: 30, padding: "0 12px", borderRadius: "var(--ah-r-full)", border: "none", cursor: "pointer", background: sex === v ? "var(--ah-gradient-hero)" : "transparent", color: sex === v ? "#fff" : "var(--ah-text-secondary)", fontSize: 11, fontWeight: 700 }}>
+                    style={{ minHeight: 30, padding: "0 12px", borderRadius: "var(--ah-r-full)", border: "none", cursor: "pointer", background: sex === v ? "var(--ah-gradient-cta)" : "transparent", color: sex === v ? "#fff" : "var(--ah-text-secondary)", fontSize: 11, fontWeight: 700 }}>
                     {label}
                   </button>
                 ))}
@@ -163,7 +163,7 @@ const input: React.CSSProperties = {
 };
 const primaryBtn: React.CSSProperties = {
   minHeight: 44, borderRadius: "var(--ah-r-full)", border: "none",
-  background: "var(--ah-gradient-hero)", color: "#fff", fontSize: 13, fontWeight: 700, cursor: "pointer",
+  background: "var(--ah-gradient-cta)", color: "#fff", fontSize: 13, fontWeight: 700, cursor: "pointer",
 };
 const ghostBtn: React.CSSProperties = {
   minHeight: 32, padding: "0 12px", borderRadius: "var(--ah-r-full)", border: "1px solid var(--ah-border)",

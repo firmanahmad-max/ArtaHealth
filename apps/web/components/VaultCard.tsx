@@ -170,7 +170,7 @@ function FormToggle({ value, onChange, options }: { value: string; onChange: (v:
     <div style={{ display: "inline-flex", gap: 4, background: "var(--ah-surface-2)", borderRadius: "var(--ah-r-full)", padding: 3 }}>
       {options.map(([v, label]) => (
         <button key={v} onClick={() => onChange(v)} aria-pressed={value === v}
-          style={{ minHeight: 30, padding: "0 12px", borderRadius: "var(--ah-r-full)", border: "none", cursor: "pointer", background: value === v ? "var(--ah-gradient-hero)" : "transparent", color: value === v ? "#fff" : "var(--ah-text-secondary)", fontSize: 11, fontWeight: 700 }}>
+          style={{ minHeight: 30, padding: "0 12px", borderRadius: "var(--ah-r-full)", border: "none", cursor: "pointer", background: value === v ? "var(--ah-gradient-cta)" : "transparent", color: value === v ? "#fff" : "var(--ah-text-secondary)", fontSize: 11, fontWeight: 700 }}>
           {label}
         </button>
       ))}
@@ -194,7 +194,7 @@ const input: React.CSSProperties = {
 };
 const primaryBtn: React.CSSProperties = {
   minHeight: 44, borderRadius: "var(--ah-r-full)", border: "none",
-  background: "var(--ah-gradient-hero)", color: "#fff", fontSize: 13, fontWeight: 700, cursor: "pointer",
+  background: "var(--ah-gradient-cta)", color: "#fff", fontSize: 13, fontWeight: 700, cursor: "pointer",
 };
 const secondaryBtn: React.CSSProperties = {
   minHeight: 44, padding: "0 16px", borderRadius: "var(--ah-r-full)", border: "1px solid var(--ah-border)",

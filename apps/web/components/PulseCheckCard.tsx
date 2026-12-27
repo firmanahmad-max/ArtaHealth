@@ -168,7 +168,7 @@ const barFill: React.CSSProperties = {
 };
 const primaryBtn: React.CSSProperties = {
   minHeight: 44, borderRadius: "var(--ah-r-full)", border: "none",
-  background: "var(--ah-gradient-hero)", color: "#fff", fontSize: 13, fontWeight: 700, cursor: "pointer",
+  background: "var(--ah-gradient-cta)", color: "#fff", fontSize: 13, fontWeight: 700, cursor: "pointer",
 };
 const ghostBtn: React.CSSProperties = {
   minHeight: 40, flex: 1, padding: "0 12px", borderRadius: "var(--ah-r-full)", border: "1px solid var(--ah-border)",

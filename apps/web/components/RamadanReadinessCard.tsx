@@ -59,6 +59,6 @@ const card: React.CSSProperties = {
   display: "flex", flexDirection: "column", gap: 12,
 };
 const countdown: React.CSSProperties = {
-  width: 52, height: 52, borderRadius: "50%", flexShrink: 0, background: "var(--ah-gradient-hero)",
+  width: 52, height: 52, borderRadius: "50%", flexShrink: 0, background: "var(--ah-gradient-cta)",
   color: "#fff", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 0,
 };
