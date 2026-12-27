@@ -57,6 +57,7 @@ Dari prototipe, keputusan desain berikut **dikunci sebagai identitas** dan tidak
   --ah-score-good:      #22D3EE;  /* 70–84  · Baik */
   --ah-score-fair:      #FBBF24;  /* 50–69  · Cukup */
   --ah-score-low:       #F87171;  /* 0–49   · Perlu Perhatian */
+  --ah-danger-bg:       #C81E1E;  /* latar peringatan darurat berteks putih (min. 5.2:1); score-low terlalu terang untuk ini */
 
   /* ---- Warna Domain (konsisten di kartu, ikon, chart) ---- */
   --ah-sleep:     #818CF8;  /* indigo */
