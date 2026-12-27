@@ -1,13 +1,15 @@
 "use client";
 import { useLiveQuery } from "dexie-react-hooks";
+import { DEFAULT_EW_CONFIG } from "@arta/core";
 import { earlyWarningReport, type EarlyWarning } from "@/lib/early-warning";
 import { db } from "@/lib/db";
 
 /**
  * Early Warning (Fase 6 · EW). Menandai geseran metrik terhadap baseline PRIBADI
  * (z-score deterministik) — "ada yang bergeser untukmu", walau masih dalam rentang
- * normal. Bukan diagnosis. Diam saat data belum cukup. Di balik flag
- * NEXT_PUBLIC_FEATURE_EARLY_WARNING.
+ * normal. Bukan diagnosis. Data belum cukup → bilang "belum bisa menilai", JANGAN
+ * menenangkan ("tak ada geseran" hanya bila ada metrik yang benar-benar dinilai).
+ * Di balik flag NEXT_PUBLIC_FEATURE_EARLY_WARNING.
  */
 
 const SEVERITY: Record<string, { color: string; label: string; bg: string }> = {
@@ -40,7 +42,7 @@ function WarningRow({ w }: { w: EarlyWarning }) {
   );
 }
 
-export function EarlyWarningCard() {
+export function EarlyWarningCard({ onLog }: { onLog?: () => void } = {}) {
   // liveQuery menonton tabel sumber → laporan ikut segar saat ada catatan baru.
   const dep = useLiveQuery(async () => {
     const c = await Promise.all([
@@ -50,10 +52,9 @@ export function EarlyWarningCard() {
   }, []);
   const report = useLiveQuery(() => earlyWarningReport(), [dep]);
 
-  // Sembunyikan kartu total bila tak ada apa pun untuk ditampilkan (tak menambah noise).
-  if (!report || (report.warnings.length === 0 && report.monitoring.length === 0)) return null;
+  if (!report) return null; // memuat
 
-  const { warnings, monitoring } = report;
+  const { warnings, monitoring, evaluated } = report;
 
   return (
     <div style={card}>
@@ -67,6 +68,15 @@ export function EarlyWarningCard() {
       {warnings.length > 0 ? (
         <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
           {warnings.map((w) => <WarningRow key={w.metric.key} w={w} />)}
+        </div>
+      ) : evaluated === 0 ? (
+        <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 10 }}>
+          <p style={{ fontSize: 12, color: "var(--ah-text-secondary)", lineHeight: 1.5 }}>
+            <b>Belum cukup catatan untuk menilai perubahan</b> — ini tidak berarti kondisimu baik atau buruk. Untuk tiap metrik
+            (berat, tidur, atau hasil ukur), deteksi butuh {DEFAULT_EW_CONFIG.minBaseline} catatan lama sebagai pembanding
+            dan {DEFAULT_EW_CONFIG.minRecent} catatan dalam {DEFAULT_EW_CONFIG.recentDays} hari terakhir.
+          </p>
+          {onLog && <button onClick={onLog} style={emptyCta}>Catat hari ini</button>}
         </div>
       ) : (
         <div style={{ display: "flex", alignItems: "center", gap: 8, background: "rgba(52,211,153,0.10)", border: "1px solid var(--ah-score-excellent)", borderRadius: "var(--ah-r-inner)", padding: "10px 12px" }}>
@@ -88,6 +98,10 @@ export function EarlyWarningCard() {
   );
 }
 
+const emptyCta: React.CSSProperties = {
+  minHeight: 34, padding: "0 14px", borderRadius: "var(--ah-r-full)", border: "none", cursor: "pointer",
+  background: "var(--ah-gradient-cta)", color: "#fff", fontSize: 12, fontWeight: 700,
+};
 const card: React.CSSProperties = {
   background: "var(--ah-surface-1)", border: "1px solid var(--ah-border)",
   borderRadius: "var(--ah-r-card)", padding: 14, display: "flex", flexDirection: "column", gap: 12,
