@@ -5,7 +5,7 @@ import { useToast } from "@arta/design-system";
 import {
   dailyBudget, detectAllergens, normalizeProductKey,
   type NutritionInput, type NutritionVerdict, type NutritionZone,
-  type NutritionCondition, type Nutrient, type AllergenMatch, type SelectedAllergen,
+  type Nutrient, type AllergenMatch, type SelectedAllergen,
 } from "@arta/core";
 import type { LocalSavedProduct } from "@/lib/db";
 import {
@@ -363,7 +363,7 @@ function VerdictView({
       )}
 
       {/* Pindai Pembanding */}
-      {compare && <ComparePanel a={{ name: name || "Produk ini", verdict }} b={compare} conditions={conditions} onClose={() => setCompare(null)} />}
+      {compare && <ComparePanel a={{ name: name || "Produk ini", verdict }} b={compare} onClose={() => setCompare(null)} />}
       {comparing && (
         <div style={{ display: "flex", flexDirection: "column", gap: 6, background: "var(--ah-surface-2)", borderRadius: "var(--ah-r-inner)", padding: 10 }}>
           <p style={{ fontSize: 11, color: "var(--ah-text-secondary)" }}>Pilih produk dari lemari untuk dibandingkan:</p>
@@ -391,9 +391,9 @@ function VerdictView({
   );
 }
 
-function ComparePanel({ a, b, conditions, onClose }: {
+function ComparePanel({ a, b, onClose }: {
   a: { name: string; verdict: NutritionVerdict }; b: { name: string; verdict: NutritionVerdict };
-  conditions: NutritionCondition[]; onClose: () => void;
+  onClose: () => void;
 }) {
   const rows: { key: "sugar" | "sodium" | "fat"; label: string }[] = [
     { key: "sugar", label: "Gula" }, { key: "sodium", label: "Garam" }, { key: "fat", label: "Lemak" },

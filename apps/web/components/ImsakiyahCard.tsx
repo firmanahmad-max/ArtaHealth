@@ -51,7 +51,7 @@ export function ImsakiyahCard() {
     const c = CITIES.find((x) => x.key === key);
     if (c) await setLocation(c.lat, c.lng);
   };
-  const useGps = async () => {
+  const locateByGps = async () => {
     setBusy(true);
     try {
       const { latitude, longitude } = await captureGeolocation();
@@ -69,7 +69,7 @@ export function ImsakiyahCard() {
     <div style={card}>
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
         <p style={{ fontSize: 13, fontWeight: 700, color: "var(--ah-text-primary)" }}>🌙 Jadwal Imsakiyah</p>
-        <button onClick={() => void useGps()} disabled={busy} style={gpsBtn}>📍 Lokasi saya</button>
+        <button onClick={() => void locateByGps()} disabled={busy} style={gpsBtn}>📍 Lokasi saya</button>
       </div>
 
       <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>

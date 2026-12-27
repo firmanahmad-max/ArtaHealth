@@ -6,9 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint || true",
+    "lint": "eslint . --max-warnings 0",
     "typecheck": "tsc --noEmit",
-    "test": "echo 'unit test di packages/core; e2e: pnpm test:e2e' && exit 0",
+    "test": "vitest run",
     "test:e2e": "playwright test",
     "test:e2e:pwa": "playwright test -c playwright.pwa.config.ts"
   },
@@ -33,9 +33,11 @@
     "@types/qrcode": "^1.5.6",
     "@types/react": "^18.3.3",
     "autoprefixer": "^10.4.19",
+    "fake-indexeddb": "^6.2.9",
     "postcss": "^8.4.40",
     "serwist": "^9.5.11",
     "tailwindcss": "^3.4.7",
-    "typescript": "^5.5.4"
+    "typescript": "^5.5.4",
+    "vitest": "^2.1.9"
   }
 }

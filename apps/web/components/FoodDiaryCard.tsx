@@ -1,13 +1,12 @@
 "use client";
 import { useRef, useState } from "react";
-import { useLiveQuery } from "dexie-react-hooks";
 import { useToast } from "@arta/design-system";
 import {
   findFood, estimateNutrition, estimatePlate, resolveMeal,
   type FoodItem, type ServingNutrients,
 } from "@arta/core";
 import { scanMeal } from "@/lib/food";
-import { logFood, todayGGLUsage } from "@/lib/nutrition";
+import { logFood } from "@/lib/nutrition";
 
 /**
  * Food Diary AI (Fase 6 · FD-3). Foto masakan → identifikasi (vision) atau tambah
@@ -23,7 +22,6 @@ const MEALS: [Meal, string][] = [["sarapan", "Sarapan"], ["siang", "Siang"], ["m
 
 export function FoodDiaryCard() {
   const { show } = useToast();
-  const usage = useLiveQuery(() => todayGGLUsage(), []) ?? { sugar: 0, sodium: 0, fat: 0 };
 
   const [items, setItems] = useState<MealItem[]>([]);
   const [meal, setMeal] = useState<Meal>("siang");

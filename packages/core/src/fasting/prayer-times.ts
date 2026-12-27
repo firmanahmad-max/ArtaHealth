@@ -136,7 +136,7 @@ export function computePrayerTimes(input: PrayerInput): PrayerTimes {
   const adjust = tz - lng / 15;
   fajr += adjust; sunrise += adjust; dhuhr += adjust; asr += adjust; maghrib += adjust; isha += adjust;
 
-  let imsak = fajr - p.imsakOffsetMin / 60;
+  const imsak = fajr - p.imsakOffsetMin / 60;
 
   // koreksi manual ±menit
   const c = p.corrections ?? {};
