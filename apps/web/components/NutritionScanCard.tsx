@@ -483,7 +483,7 @@ function BudgetBar({ label, unit, used, impact, budget, primary }: {
         </span>
         <span style={{ fontSize: 11, color: over ? "var(--ah-score-low)" : "var(--ah-text-tertiary)", fontWeight: 700, fontVariantNumeric: "tabular-nums" }}>{totalPct}% jatah</span>
       </div>
-      <div style={{ position: "relative", height: 10, borderRadius: "var(--ah-r-full)", background: "var(--ah-surface-3, rgba(255,255,255,0.06))", overflow: "hidden" }}>
+      <div style={{ position: "relative", height: 10, borderRadius: "var(--ah-r-full)", background: "var(--ah-border)", overflow: "hidden" }}>
         <div style={{ position: "absolute", inset: 0, width: `${Math.min(100, usedPct)}%`, background: "var(--ah-text-tertiary)", opacity: 0.55 }} />
         <div style={{ position: "absolute", top: 0, bottom: 0, left: `${Math.min(100, usedPct)}%`, width: `${Math.min(100 - Math.min(100, usedPct), impactPct)}%`, background: over ? "var(--ah-score-low)" : "var(--ah-cyan, #22D3EE)", animation: "ah-pulse 1.4s ease-in-out infinite" }} />
       </div>
